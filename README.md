@@ -1,7 +1,7 @@
 # GGI Control Panel — SYNTHIOSIS
 
-**Genial Genuine Intelligence — the steering wheel for AGI.**  
-*Lumină, nu vrăjeală. (Light, not deception.)*
+**Genial Genuine Intelligence — the steering wheel for AI.**  
+*Lumină, nu vrăjală. (Light, not trickery, not deception.)*
 
 Single-file PWA · No build step · No dependencies · Installable & offline-capable
 
@@ -11,7 +11,7 @@ Single-file PWA · No build step · No dependencies · Installable & offline-cap
 
 ## What It Is
 
-The Control Panel is the working instrument of the **GGI framework**: a governance system for artificial general intelligence built on the principle that humans provide Intent and Conscience, while machines provide Compute and Scale.
+The Control Panel is the working instrument of the **GGI framework**: an AI governance system built on the principle that humans provide Intent and Conscience, while machines provide Compute and Scale.
 
 Bundled in one file:
 - **Synthiosis Info shelf** — Direction, not drift
