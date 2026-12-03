@@ -1,7 +1,7 @@
 /* GGI Control Panel — offline shell.
    Law VIII: preservation of record. The panel must open with or without a network.
    The page title is set here to "GGI Control Panel — Genial Genuine Intelligence". */
-const CACHE = 'ggi-panel-v34-8';
+const CACHE = 'ggi-panel-v34-8-r1';
 const TITLE = 'GGI Control Panel — Genial Genuine Intelligence';
 
 /* Required: install fails if any of these are missing. Keep this list minimal. */
