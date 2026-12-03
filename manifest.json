@@ -1,7 +1,7 @@
 {
   "name": "GGI Control Panel — Genial Genuine Intelligence",
   "short_name": "GGI Panel",
-  "description": "Genial Genuine Intelligence — the steering wheel for AGI. Meh, But, Aha, Pam Pam. Lumina, nu vrajeala.",
+  "description": "Genial Genuine Intelligence — the steering wheel for AI. Meh, But, Aha, Pam Pam. Lumina, nu vrajala.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
