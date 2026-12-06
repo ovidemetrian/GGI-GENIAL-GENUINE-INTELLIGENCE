@@ -1,6 +1,6 @@
 # GGI Protocol v1.0 — The Ten Laws of AI, as code
 
-Concept & Laws: **Ovidiu Mircea Demetrian (Ovi)** · https://10lawsofai.com
+Created by **Ovidiu Mircea Demetrian (Ovi)** · https://10lawsofai.com
 *Lumină, nu vrăjală*
 
 > Trust but verify — and save so it can be verified again tomorrow.

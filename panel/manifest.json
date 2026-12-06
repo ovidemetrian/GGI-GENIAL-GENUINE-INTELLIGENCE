@@ -1,7 +1,7 @@
 {
   "name": "GGI Light Panel",
   "short_name": "GGI Panel",
-  "description": "Nine AIs, one tap, GGI Code pre-loaded. Concept by Ovi.",
+  "description": "Nine AIs, one tap, GGI Code pre-loaded. Created by Ovi.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
