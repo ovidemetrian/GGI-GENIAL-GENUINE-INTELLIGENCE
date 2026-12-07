@@ -2405,6 +2405,12 @@ body.lumina-theme #M3_ISOLATED .card.open .expand-arrow {
   transition: transform .15s ease, filter .15s ease;
 }
 #connBtn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+/* v36.1: phone fixes — top bar fits the screen (no clipped speaker / Q.E.D. light), V seal no longer covers the OS line */
+@media (max-width: 520px){
+  .top-bar{ grid-template-columns:auto auto minmax(0,1fr) auto auto; column-gap:5px; max-width:100%; padding:0 6px; }
+  #pamBtn{ min-width:0; width:100%; padding:10px 4px; white-space:nowrap; }
+  .os-desc{ padding-right:64px; }
+}
 /* v36: the four prompt buttons wrap on narrow phones instead of being cut off at both edges */
 #M3_ISOLATED .global-controls{ flex-wrap:wrap; row-gap:8px; }
 /* === v36 AUDIT CHAIN (Law 9) === */
@@ -3130,7 +3136,7 @@ body.lumina-theme .info-content::-webkit-scrollbar-thumb {
       </div>
       
       <a href="https://mediacontentdelivery.com" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block;">
-        <p class="company-line"><span style="font-size: 16px;">🌐</span> MEDIA CONTENT DELIVERY, LLC — OVIDIU MIRCEA DEMETRIAN © 2025</p>
+        <p class="company-line"><span style="font-size: 16px;">🌐</span> MEDIA CONTENT DELIVERY, LLC — OVIDIU MIRCEA DEMETRIAN © 2025–2026</p>
       </a>
       <div style="font-size: 42px; font-weight: 900; letter-spacing: 2px;">SYNTHIOSIS</div>
       <div style="font-size: 18px; font-weight: 600; letter-spacing: 1.2px; margin-top: 4px;">GGI CONTROL PANEL INTERFACE</div>
