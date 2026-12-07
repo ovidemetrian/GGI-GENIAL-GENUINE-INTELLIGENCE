@@ -2355,20 +2355,20 @@ body.lumina-theme #M3_ISOLATED .card.open .expand-arrow {
 .tron-sky{ top:0; height:var(--hz); perspective-origin:50% 100%; transform:scaleY(-1); opacity:.7; }
 .tron i{ position:absolute; left:0; right:0; top:0; height:300%; transform-origin:50% 0; transform:rotateX(68deg);
   background-image:
-    linear-gradient(rgba(96,165,250,1) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(167,139,250,1) 2px, transparent 2px);
+    linear-gradient(rgba(125,185,255,.85) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180,160,255,.8) 1px, transparent 1px);
   background-size:34px 34px; background-position:50% 0;
   animation:tron-roll 2.4s linear infinite; will-change:background-position;
   -webkit-mask:linear-gradient(to bottom, transparent 0%, #000 6%, #000 100%); mask:linear-gradient(to bottom, transparent 0%, #000 6%, #000 100%); }
 .tron-floor::after, .tron-sky::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(2,3,10,.7), transparent 30%); }
 @keyframes tron-roll{ to{ background-position:50% 34px; } }
-.tron-horizon{ position:absolute; left:0; right:0; top:var(--hz); height:2px; margin-top:-1px; z-index:1;
+.tron-horizon{ position:absolute; left:0; right:0; top:var(--hz); height:1px; margin-top:0; z-index:1;
   background:linear-gradient(90deg, transparent, #f4b322 20%, #fff1c4 50%, #f4b322 80%, transparent);
-  box-shadow:0 0 14px 3px rgba(244,179,34,.75), 0 0 46px 10px rgba(217,122,6,.45); }
+  box-shadow:0 0 10px 1px rgba(244,179,34,.65), 0 0 36px 6px rgba(217,122,6,.35); }
 body.lumina-theme .seal-stage{ background:radial-gradient(120% 60% at 50% var(--hz), #fff7e6 0%, #e8eefc 55%, #dbe4f7 100%); }
 body.lumina-theme .tron i{ background-image:
-    linear-gradient(rgba(13,42,120,.55) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(13,42,120,.45) 2px, transparent 2px); }
+    linear-gradient(rgba(13,42,120,.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,42,120,.42) 1px, transparent 1px); }
 body.lumina-theme .tron-floor::after, body.lumina-theme .tron-sky::after{ background:linear-gradient(to bottom, rgba(232,238,252,.9), transparent 45%); }
 body.lumina-theme .seal-stage .panel-seal{ opacity:.85; }
 @media (prefers-reduced-motion:reduce){ .tron i{ animation:none; } }
