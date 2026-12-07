@@ -1,14 +1,14 @@
 /* GGI Control Panel — offline shell.
    Law VIII: preservation of record. The panel must open with or without a network.
    The page title is set here to "GGI Control Panel — Genial Genuine Intelligence". */
-const CACHE = 'ggi-panel-v36-r5';
+const CACHE = 'ggi-panel-v36-r6';
 const TITLE = 'GGI Control Panel — Genial Genuine Intelligence';
 
 /* Required: install fails if any of these are missing. Keep this list minimal. */
 const CORE = ['./', './index.html', './manifest.json'];
 
 /* Optional: cached best-effort. A missing file here must not break the install. */
-const EXTRAS = ['./icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const EXTRAS = ['./icon-192.png', './icon-512.png', './apple-touch-icon.png', './seal/seal-l-bg.webp', './seal/seal-l-rays.webp', './seal/seal-l-art.webp', './seal/seal-l-ring.webp', './seal/seal-l-title.webp', './seal/seal-l-frame.webp', './seal/seal-still.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
