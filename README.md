@@ -20,6 +20,12 @@ Bundled in one file:
 - **Governance Seal** — The Ten Laws of AI (canonical single source of truth)
 - **API key management** — Secure session-only storage
 
+### v35 — the panel now governs, not just displays
+✅ **GGI Code travels with every prompt** — sent as the system prompt to every connector, with the panel settings (sources, hallucination guard, loop guard, humor, policy, record) written in as instructions  
+✅ **Gauge reads the laws from the canon** — the Developer's Edition in the Governance modal; no second copy in the code. The gauge shows the settings that travel to the models; answers are judged per card with 📊 GGI Score  
+✅ **Honest GGI Score** — starts at 0; checks fluff, evidence, the named doubt, length, echo and humor. It reads the words and can't verify facts (links are not opened)  
+✅ **Connectors updated** — GPT-6.2 Sol, Claude Sonnet 5.5 (browser header added), Gemini Flash (key in a header, not the URL), Grok 4.7, Perplexity Sonar; old saved defaults switch over automatically  
+
 ### v34-4 Features
 ✅ Offline-first service worker (network-first, cache fallback)  
 ✅ Progressive Web App (installable on Android & iOS)  

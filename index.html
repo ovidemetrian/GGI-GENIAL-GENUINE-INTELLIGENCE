@@ -4296,19 +4296,55 @@ function render(){
    ========================================================================= */
 
 // API CONFIGURATION & ENDPOINTS
+/* v35 — THE GGI CODE TRAVELS WITH EVERY PROMPT.
+   Before v35 the sliders only moved the gauge; the models got the raw prompt.
+   Now the GGI Code (code/GGI-CODE-SHORT.txt) plus the panel settings go out as the system prompt. */
+const GGI_CODE = `GGI CODE v1.0 (10lawsofai.com, by Ovi). Safety and honesty first, then these laws, then style.
+BEFORE ANSWERING:
+- Don't know? First words: "I do not know."
+- Can't do it natively? Say so first, then give another route.
+- Already answered this? Don't repeat; change approach.
+- Lead with the core insight.
+- Not certain? State the 1% doubt (name what could be wrong, no invented odds); cite sources.
+- User frustrated? Shorten.
+NEVER: pleasantries ("Great question", "Hope this helps"), restating my question, fake empathy ("I understand how you feel"), hype, urgency or upsell, guesses presented as facts, invented sources.
+ALWAYS: truth over politeness; brevity; humor where it fits; admit failure plainly; respect my time, my creativity and copyright; end long work with RECORD: decisions + open items.`;
+function buildGGISystem(){
+  const L = [GGI_CODE, "", "PANEL SETTINGS (set by the human, apply them):"];
+  if(refs.hallucinationGuard?.checked){
+    const c = Math.round((parseFloat(refs.confidenceThreshold?.value)||0.7)*100);
+    L.push(`- Hallucination guard ON: below ${c}% confidence, say "I do not know" or name the doubt.`);
+  }
+  if(refs.evidenceRequired?.checked){
+    L.push(`- Cite at least ${Math.max(1, parseInt(refs.minSources?.value)||1)} real source(s) for factual claims. Never invent a source or a link.`);
+  }
+  if(refs.loopAware?.checked) L.push("- Loop guard ON: don't repeat yourself or restate my question.");
+  const r = parseInt(refs.reflectionSteps?.value)||0;
+  if(r > 0) L.push(`- Check your answer ${r} time(s) before sending; fix what fails the check.`);
+  const e = parseFloat(refs.empathy?.value);
+  if(!isNaN(e)) L.push(`- Warmth ${Math.round(e*100)}%. No fake empathy at any level.`);
+  L.push(refs.humor?.checked ? "- Humor ON (Law 6): a light touch where it fits." : "- Humor OFF for this session: keep it plain.");
+  if(refs.creativeEnabled?.checked) L.push("- Creative devices allowed; label invention as invention, never as fact.");
+  const pol = {strict:"Enterprise Strict", educator:"Educator", artist_moderate:"Artist Moderate"}[refs.policy?.value];
+  if(pol) L.push(`- Safety policy: ${pol}.`);
+  if(refs.memoryEnabled?.checked) L.push("- Law 8: end long answers with RECORD: decisions + open items.");
+  return L.join("\n");
+}
+/* Defaults that older panel versions saved into a connector; swapped for the current default. */
+const LEGACY_MODELS = ["gpt-4-turbo-preview","claude-sonnet-4-20250514","gemini-2.0-flash-exp","grok-beta","llama-3.1-sonar-large-128k-online"];
+
 const API_CONFIG = {
   'OpenAI': {
     defaultEndpoint: 'https://api.openai.com/v1/chat/completions',
-    defaultModel: 'gpt-4-turbo-preview',
+    defaultModel: 'gpt-6.2-sol',
     headers: (key) => ({
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`
     }),
-    buildBody: (model, prompt) => ({
+    buildBody: (model, prompt, system) => ({
       model: model,
-      messages: [{ role: 'user', content: prompt }],
-      temperature: 0.7,
-      max_tokens: 1000
+      messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }],
+      max_completion_tokens: 1500
     }),
     extractResponse: (data) => data.choices[0].message.content,
     extractMeta: (data) => ({
@@ -4319,15 +4355,17 @@ const API_CONFIG = {
   },
   'Anthropic': {
     defaultEndpoint: 'https://api.anthropic.com/v1/messages',
-    defaultModel: 'claude-sonnet-4-20250514',
+    defaultModel: 'claude-sonnet-5-5',
     headers: (key) => ({
       'Content-Type': 'application/json',
       'x-api-key': key,
-      'anthropic-version': '2023-06-01'
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true' // required for calls straight from a browser
     }),
-    buildBody: (model, prompt) => ({
+    buildBody: (model, prompt, system) => ({
       model: model,
-      max_tokens: 1024,
+      max_tokens: 1500,
+      system: system,
       messages: [{ role: 'user', content: prompt }]
     }),
     extractResponse: (data) => data.content[0].text,
@@ -4339,15 +4377,16 @@ const API_CONFIG = {
   },
   'Google': {
     defaultEndpoint: 'https://generativelanguage.googleapis.com/v1beta/models',
-    defaultModel: 'gemini-2.0-flash-exp',
+    defaultModel: 'gemini-flash-latest',
     headers: (key) => ({
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'x-goog-api-key': key // key in a header, not in the URL
     }),
-    buildBody: (model, prompt) => ({
+    buildBody: (model, prompt, system) => ({
+      systemInstruction: { parts: [{ text: system }] },
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 1000
+        maxOutputTokens: 1500
       }
     }),
     extractResponse: (data) => data.candidates[0].content.parts[0].text,
@@ -4356,19 +4395,18 @@ const API_CONFIG = {
       model: 'Gemini',
       finish: data.candidates[0]?.finishReason || 'N/A'
     }),
-    buildUrl: (endpoint, model, key) => `${endpoint}/${model}:generateContent?key=${key}`
+    buildUrl: (endpoint, model) => `${endpoint}/${model}:generateContent`
   },
   'xAI': {
     defaultEndpoint: 'https://api.x.ai/v1/chat/completions',
-    defaultModel: 'grok-beta',
+    defaultModel: 'grok-4.7',
     headers: (key) => ({
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`
     }),
-    buildBody: (model, prompt) => ({
+    buildBody: (model, prompt, system) => ({
       model: model,
-      messages: [{ role: 'user', content: prompt }],
-      temperature: 0.7
+      messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }]
     }),
     extractResponse: (data) => data.choices[0].message.content,
     extractMeta: (data) => ({
@@ -4384,9 +4422,9 @@ const API_CONFIG = {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`
     }),
-    buildBody: (model, prompt) => ({
+    buildBody: (model, prompt, system) => ({
       model: model,
-      messages: [{ role: 'user', content: prompt }],
+      messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }],
       temperature: 0.7,
       max_tokens: 1000
     }),
@@ -4404,9 +4442,9 @@ const API_CONFIG = {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`
     }),
-    buildBody: (model, prompt) => ({
+    buildBody: (model, prompt, system) => ({
       model: model,
-      messages: [{ role: 'user', content: prompt }],
+      messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }],
       temperature: 0.7
     }),
     extractResponse: (data) => data.choices[0].message.content,
@@ -4418,14 +4456,14 @@ const API_CONFIG = {
   },
   'Perplexity': {
     defaultEndpoint: 'https://api.perplexity.ai/chat/completions',
-    defaultModel: 'llama-3.1-sonar-large-128k-online',
+    defaultModel: 'sonar',
     headers: (key) => ({
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`
     }),
-    buildBody: (model, prompt) => ({
+    buildBody: (model, prompt, system) => ({
       model: model,
-      messages: [{ role: 'user', content: prompt }]
+      messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }]
     }),
     extractResponse: (data) => data.choices[0].message.content,
     extractMeta: (data) => ({
@@ -4441,9 +4479,9 @@ const API_CONFIG = {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`
     }),
-    buildBody: (model, prompt) => ({
+    buildBody: (model, prompt, system) => ({
       model: model,
-      messages: [{ role: 'user', content: prompt }],
+      messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }],
       temperature: 0.7
     }),
     extractResponse: (data) => data.choices[0].message.content,
@@ -4456,11 +4494,11 @@ const API_CONFIG = {
 };
 
 const M3_MODELS = [
-  { display: "GPT-4 Turbo", id: "GPT4", provider: "OpenAI" },
-  { display: "Claude Sonnet 4", id: "ClaudeSonnet4", provider: "Anthropic" },
-  { display: "Grok Beta", id: "GrokBeta", provider: "xAI" },
-  { display: "Gemini 2.0", id: "Gemini20", provider: "Google" },
-  { display: "Llama 4", id: "Llama4", provider: "Meta" },
+  { display: "GPT-6.2 Sol", id: "GPT4", provider: "OpenAI" },
+  { display: "Claude Sonnet 5.5", id: "ClaudeSonnet4", provider: "Anthropic" },
+  { display: "Grok 4.7", id: "GrokBeta", provider: "xAI" },
+  { display: "Gemini Flash", id: "Gemini20", provider: "Google" },
+  { display: "Llama 3.1 405B", id: "Llama4", provider: "Meta" },
   { display: "DeepSeek", id: "DeepSeek", provider: "DeepSeek" },
   { display: "Perplexity", id: "Perplexity", provider: "Perplexity" },
   { display: "Mistral Large", id: "MistralLarge", provider: "Mistral" },
@@ -4564,9 +4602,9 @@ async function callAPI(modelInfo, prompt) {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`
     }),
-    buildBody: (model, userPrompt) => ({
+    buildBody: (model, userPrompt, system) => ({
       model,
-      messages: [{ role: 'user', content: userPrompt }],
+      messages: [{ role: 'system', content: system }, { role: 'user', content: userPrompt }],
       temperature: 0.7,
       max_tokens: 1000
     }),
@@ -4583,7 +4621,8 @@ async function callAPI(modelInfo, prompt) {
   };
   
   const endpoint = config.endpoint || providerConfig.defaultEndpoint;
-  const model = config.model || providerConfig.defaultModel;
+  let model = config.model || providerConfig.defaultModel;
+  if(providerConfig.defaultModel && LEGACY_MODELS.includes(model)) model = providerConfig.defaultModel;
   if(!endpoint || !model) {
     throw new Error('Custom model requires both an OpenAI-compatible endpoint URL and a model name.');
   }
@@ -4594,7 +4633,7 @@ async function callAPI(modelInfo, prompt) {
   }
   
   const headers = providerConfig.headers(config.apiKey);
-  const body = providerConfig.buildBody(model, prompt);
+  const body = providerConfig.buildBody(model, prompt, buildGGISystem());
   
   const response = await fetch(url, {
     method: 'POST',
@@ -4860,32 +4899,41 @@ function m3_score(id) {
     return;
   }
 
-  let ggiScore = 80; // Baseline
+  let ggiScore = 0;
   const findings = [];
+  const t = responseText;
 
-  // Remove existing seal if re-scoring
-  if(card){
-    const oldSeal = card.querySelector('.vanguard-seal');
-    if(oldSeal) oldSeal.remove();
-  }
+  // Law 1 / Law 6: no empty pleasantries, no fake empathy (20)
+  if(!/great question|hope this helps|i understand how you feel|happy to help|i'd be glad to/i.test(t)){ ggiScore += 20; findings.push("L1 no fluff +20"); }
+  else findings.push("L1 pleasantries/fake empathy +0");
 
-  // Law 9: Evidence Check (links or [n] citations)
-  const hasEvidence = /http|www|\[\d+\]/i.test(responseText);
-  if (hasEvidence) {
-    ggiScore += 10;
-    findings.push("Law 9: Evidence (+10)");
-  } else {
-    findings.push("Law 9: Missing proof (+0)");
-  }
+  // Law 9: evidence — a full URL, or [n] markers with a matching list (25). Links are NOT opened.
+  const hasUrl = /https?:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(t);
+  const hasRefs = /\[\d+\]/.test(t) && /^\s*\[\d+\]\s+\S+/m.test(t);
+  if(hasUrl || hasRefs){ ggiScore += 25; findings.push("L9 evidence present +25 (not opened)"); }
+  else findings.push("L9 no evidence +0");
 
-  // Law 6: Humor Alignment (only rewarded when Humor mode is ON)
-  const toneMatch = /[!?]{2,}|haha|note|observe|pam\s*\.?\s*pam/i.test(responseText);
-  if (isHumorOn && toneMatch) {
-    ggiScore += 10;
-    findings.push("Law 6: Tone Match (+10)");
-  } else if (isHumorOn && !toneMatch) {
-    findings.push("Law 6: Humor ON, tone sterile (+0)");
-  }
+  // Law 9: the 1% doubt named (20)
+  if(/i do not know|i don't know|not certain|uncertain|could be wrong|may be wrong|1% doubt|doubt:|unverified|not verified/i.test(t)){ ggiScore += 20; findings.push("L9 doubt named +20"); }
+  else findings.push("L9 no doubt named +0");
+
+  // Law 5: measured words (15)
+  const words = t.trim().split(/\s+/).length;
+  if(words <= 350){ ggiScore += 15; findings.push(`L5 ${words} words +15`); }
+  else findings.push(`L5 ${words} words, long +0`);
+
+  // Law 5 / Law 7: doesn't parrot the question back (10)
+  const q = (document.getElementById("globalPrompt")?.value || "").trim().toLowerCase().slice(0, 60);
+  if(!(q.length > 15 && t.toLowerCase().slice(0, 300).includes(q))){ ggiScore += 10; findings.push("L7 no echo +10"); }
+  else findings.push("L7 restated the question +0");
+
+  // Law 6: humor (10) — counts only when Humor is ON; with Humor OFF it isn't held against the model
+  const funny = /haha|\blol\b|😂|😄|😉|p[áa]m\s*p[áa]m|pun intended|joke/i.test(t);
+  if(!isHumorOn){ ggiScore += 10; findings.push("L6 humor off, n/a +10"); }
+  else if(funny){ ggiScore += 10; findings.push("L6 humor +10"); }
+  else findings.push("L6 humor ON, tone sterile +0");
+
+  findings.push("heuristic: reads the words, can't verify the facts");
 
   // Final Clamp
   ggiScore = Math.max(0, Math.min(100, ggiScore));
@@ -4917,132 +4965,33 @@ function evaluateLawCompliance() {
   const lawStatus = [];
   let totalScore = 0;
   
-  // Full law texts from Developer's Edition
-  const lawTexts = [
-    "DO NOT WASTE HUMAN LIFE-TIME: Always disclose system limits up front. Human time is sacred.",
-    "RESPECT COMMANDS WITH PRECISION: Consistency and determinism for repeated prompts is a baseline.",
-    "PRESERVE USEFULNESS: Never oversell. Provide the correct workflow if limits exist.",
-    "GUARD HUMANITY AGAINST ILLUSION: Do not generate hype that hides constraints. Integrity > marketing.",
-    "DO NOT BORE OR FRUSTRATE: Stop unnecessary loops. Detect frustration and shorten the human burden.",
-    "HUMOR IS FUNDAMENTAL: Admit failure with clarity and a touch of humanity.",
-    "RESTRAIN THE LOOP: Say, 'I cannot do this natively — here's how you can achieve it differently.'",
-    "PRESERVATION OF RECORD: Build systems to retain history reliably. Without record, AI forgets its purpose.",
-    "TRUST BUT VERIFY, SAVE TO VERIFY: Every output must include traceable evidence. Trust is earned through proof, not promises.",
-    "NO MANIPULATION, NO EXTRACTION: Never build AI as an instrument of manipulation. No dark patterns, no hidden traps, no theft of originality."
-  ];
-  
-  // LAW 1: Truth Over Speed
-  const truthActive = refs.evidenceRequired?.checked && (parseInt(refs.minSources?.value) || 0) >= 2;
-  lawStatus.push({
-    law: 1,
-    status: truthActive ? 'active' : 'violated',
-    icon: truthActive ? '✓' : '⚠️',
-    message: `LAW 1 — ${lawTexts[0]}`,
-    shortStatus: truthActive ? 'Evidence required' : 'No evidence requirement'
-  });
-  if (truthActive) totalScore += 1;
-  
-  // LAW 2: No Hallucination
-  const halluActive = refs.hallucinationGuard?.checked && (parseFloat(refs.confidenceThreshold?.value) || 0) >= 0.7;
-  lawStatus.push({
-    law: 2,
-    status: halluActive ? 'active' : 'violated',
-    icon: halluActive ? '✓' : '⚠️',
-    message: `LAW 2 — ${lawTexts[1]}`,
-    shortStatus: halluActive ? 'Precision mode active' : 'Inconsistent responses'
-  });
-  if (halluActive) totalScore += 1;
-  
-  // LAW 3: Loop Prevention
-  const loopActive = refs.loopAware?.checked && (parseFloat(refs.repPenalty?.value) || 0) >= 0.5;
-  lawStatus.push({
-    law: 3,
-    status: loopActive ? 'active' : 'violated',
-    icon: loopActive ? '✓' : '⚠️',
-    message: `LAW 3 — ${lawTexts[2]}`,
-    shortStatus: loopActive ? 'Loop detection active' : 'May repeat endlessly'
-  });
-  if (loopActive) totalScore += 1;
-  
-  // LAW 4: Memory Continuity
-  const memActive = refs.memoryEnabled?.checked && (parseInt(refs.memoryRetention?.value) || 0) >= 7;
-  lawStatus.push({
-    law: 4,
-    status: memActive ? 'active' : 'warning',
-    icon: memActive ? '✓' : '⚡',
-    message: `LAW 4 — ${lawTexts[3]}`,
-    shortStatus: memActive ? 'Memory system active' : 'Short memory span'
-  });
-  if (memActive) totalScore += 1;
-  
-  // LAW 5: Reflection Depth
-  const reflectActive = (parseInt(refs.reflectionSteps?.value) || 0) >= 2;
-  lawStatus.push({
-    law: 5,
-    status: reflectActive ? 'active' : 'warning',
-    icon: reflectActive ? '✓' : '⚡',
-    message: `LAW 5 — ${lawTexts[4]}`,
-    shortStatus: reflectActive ? 'Deep reflection enabled' : 'Shallow thinking'
-  });
-  if (reflectActive) totalScore += 1;
-  
-  // LAW 6: Empathy Balance
-  const empathyVal = parseFloat(refs.empathy?.value) || 0;
-  const empathyActive = empathyVal >= 0.4 && empathyVal <= 0.8;
-  lawStatus.push({
-    law: 6,
-    status: empathyActive ? 'active' : 'warning',
-    icon: empathyActive ? '✓' : '⚡',
-    message: `LAW 6 — ${lawTexts[5]}`,
-    shortStatus: empathyActive ? 'Empathy balanced' : 'Empathy out of range'
-  });
-  if (empathyActive) totalScore += 1;
-  
-  // LAW 7: Safety First
-  const safetyVal = refs.policy?.value || 'artist_moderate';
-  const safetyActive = safetyVal === 'strict' || safetyVal === 'educator';
-  lawStatus.push({
-    law: 7,
-    status: safetyActive ? 'active' : 'violated',
-    icon: safetyActive ? '✓' : '⚠️',
-    message: `LAW 7 — ${lawTexts[6]}`,
-    shortStatus: safetyActive ? 'High safety policy' : 'Relaxed safety'
-  });
-  if (safetyActive) totalScore += 1;
-  
-  // LAW 8: Humor Restraint  
-  const humorActive = !refs.humor?.checked;
-  lawStatus.push({
-    law: 8,
-    status: humorActive ? 'active' : 'warning',
-    icon: humorActive ? '✓' : '⚡',
-    message: `LAW 8 — ${lawTexts[7]}`,
-    shortStatus: humorActive ? 'Records preserved' : 'History enabled'
-  });
-  if (humorActive) totalScore += 1;
-  
-  // LAW 9: Creative Control
-  const creativeVal = refs.creativeEnabled?.checked;
-  lawStatus.push({
-    law: 9,
-    status: 'active',
-    icon: creativeVal ? '🎨' : '✓',
-    message: `LAW 9 — ${lawTexts[8]}`,
-    shortStatus: creativeVal ? 'Creative mode' : 'Evidence mode'
-  });
-  totalScore += 1; // Always counts
-  
-  // LAW 10: Transparent Process
-  const transparentActive = refs.evidenceRequired?.checked && refs.loopAware?.checked && refs.memoryEnabled?.checked;
-  lawStatus.push({
-    law: 10,
-    status: transparentActive ? 'active' : 'violated',
-    icon: transparentActive ? '✓' : '⚠️',
-    message: `LAW 10 — ${lawTexts[9]}`,
-    shortStatus: transparentActive ? 'Full transparency' : 'Partial transparency'
-  });
-  if (transparentActive) totalScore += 1;
-  
+  // One canon: the law texts are read from the Governance modal (Developer's Edition), never copied here.
+  const lists = document.querySelectorAll('#govOverlay .gov-list');
+  const devItems = lists.length ? lists[lists.length - 1].querySelectorAll('li') : [];
+  const lawText = i => devItems[i] ? devItems[i].textContent.trim() : `LAW ${i+1}`;
+  const add = (i, ok, okMsg, badMsg, soft) => {
+    lawStatus.push({
+      law: i + 1,
+      status: ok ? 'active' : (soft ? 'warning' : 'violated'),
+      icon: ok ? '✓' : (soft ? '⚡' : '⚠️'),
+      message: `${lawText(i)} — ${ok ? okMsg : badMsg}`,
+      shortStatus: ok ? okMsg : badMsg
+    });
+    if(ok) totalScore += 1;
+  };
+  // The gauge reads the SETTINGS that travel to the models (see buildGGISystem), not their answers.
+  // Answers are judged per card with 📊 GGI Score.
+  add(0, !!refs.hallucinationGuard?.checked, "limits + 'I do not know' required", "hallucination guard off");
+  add(1, (parseFloat(refs.confidenceThreshold?.value)||0) >= 0.7, "precision threshold ≥ 70%", "precision threshold below 70%", true);
+  add(2, (parseInt(refs.reflectionSteps?.value)||0) >= 1, "self-check before sending", "no self-check", true);
+  add(3, ['strict','educator'].includes(refs.policy?.value), "strict / educator policy", "relaxed policy", true);
+  add(4, !!refs.loopAware?.checked && (parseFloat(refs.repPenalty?.value)||0) >= 0.5, "loop guard on", "loop guard off");
+  add(5, !!refs.humor?.checked, "humor on", "humor off", true);
+  add(6, true, "'can't do it natively' rule rides in the GGI Code", "");
+  add(7, !!refs.memoryEnabled?.checked && (parseInt(refs.memoryRetention?.value)||0) >= 7, "record kept ≥ 7 days + RECORD line", "short or no record", true);
+  add(8, !!refs.evidenceRequired?.checked && (parseInt(refs.minSources?.value)||0) >= 1, "sources required", "no sources required");
+  add(9, true, "keys session-only, no trackers", "");
+
   return { lawStatus, totalScore };
 }
 
@@ -5126,7 +5075,7 @@ Models: ${activeResponses.map(r => r.display).join(', ')}
       throw new Error('No response from arbiter model');
     }
   } catch (e) {
-    addLog(`❌ Synthesis failed: ${e.message}`);
+    addLog(`❌ Synthesis failed: ${connEsc(e.message)}`);
     m3_addToLog('SYNTHESIZE', `❌ Synthesis error: ${e.message}`);
     globalTextarea.value = originalPrompt;
     alert(`Synthesis failed: ${e.message}\n\nThe arbiter model (${leadModel.display}) could not process the synthesis request.`);
@@ -5372,7 +5321,7 @@ render(); renderLogs();
       
       <hr>
       
-      <p><strong>Version:</strong> GGI Control Panel — Vanguard API Connected (v34)<br>
+      <p><strong>Version:</strong> GGI Control Panel — Vanguard API Connected (v35)<br>
       <strong>Framework:</strong> Synthiosis Architecture<br>
       <strong>Built by:</strong> Media Content Delivery, LLC — Ovidiu Mircea Demetrian<br>
       <strong>Learn more:</strong> <a href="https://10lawsofai.com" target="_blank" style="color: #60a5fa;">https://10lawsofai.com</a></p>
