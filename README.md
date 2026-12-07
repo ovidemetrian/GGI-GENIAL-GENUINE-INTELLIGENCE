@@ -20,6 +20,13 @@ Bundled in one file:
 - **Governance Seal** — The Ten Laws of AI (canonical single source of truth)
 - **API key management** — Secure session-only storage
 
+### v36 — Audit Chain (Law 9), rebuilt for real
+✅ **Every exchange is sealed** — prompt, answer, model and the fingerprint of the GGI settings that governed it are hashed with SHA-256 and linked to the record before it  
+✅ **Merkle root** — one fingerprint for the whole session; change any record and the chain shows exactly where it broke  
+✅ **Export receipt / Check a receipt** — save the full chain and re-verify it tomorrow, on any device  
+✅ **Proof cards** — share one exchange plus a few hashes; anyone can check it belongs to the root without seeing the other records  
+⚠️ Honest limits: a Merkle proof, not a zero-knowledge proof (the shared record is visible); the chain lives on the device until you export it  
+
 ### v35 — the panel now governs, not just displays
 ✅ **GGI Code travels with every prompt** — sent as the system prompt to every connector, with the panel settings (sources, hallucination guard, loop guard, humor, policy, record) written in as instructions  
 ✅ **Gauge reads the laws from the canon** — the Developer's Edition in the Governance modal; no second copy in the code. The gauge shows the settings that travel to the models; answers are judged per card with 📊 GGI Score  

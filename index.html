@@ -2405,6 +2405,59 @@ body.lumina-theme #M3_ISOLATED .card.open .expand-arrow {
   transition: transform .15s ease, filter .15s ease;
 }
 #connBtn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+/* === v36 AUDIT CHAIN (Law 9) === */
+#auditBtn{
+  width:240px; max-width:240px; height:38px; padding:0 12px 2px; margin-top:0;
+  font-size:14px; font-weight:800; letter-spacing:0.45px; text-transform:uppercase;
+  background:linear-gradient(145deg, rgba(4,120,87,0.96), rgba(13,42,120,0.96));
+  border:1px solid rgba(253,224,71,0.45); border-radius:12px; color:#fde047; cursor:pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -6px 14px rgba(0,0,0,0.42), 0 0 14px rgba(16,185,129,0.45), 0 10px 18px rgba(0,0,0,0.45);
+  text-shadow:0 1px 0 rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; gap:8px;
+  transition: transform .15s ease, filter .15s ease;
+}
+#auditBtn:active{ transform:scale(0.99); }
+#auditBtn .audit-count{ font-size:11px; color:#a7f3d0; letter-spacing:0; }
+@media (max-width: 520px){ #auditBtn{ width:100%; max-width:100%; } }
+#auditOverlay .gov-card{ max-height:92vh; overflow:auto; }
+.aud-root{ text-align:center; margin:8px 0 10px; padding:10px; border:1px solid #22c55e; border-radius:12px; background:rgba(34,197,94,0.07); }
+.aud-root.bad{ border-color:#dc2626; background:rgba(220,38,38,0.08); }
+.aud-root .lbl{ font-size:10.5px; letter-spacing:1.5px; color:#9ca3af; text-transform:uppercase; }
+.aud-root .hash{ font:700 13px/1.4 ui-monospace,Menlo,monospace; color:#86efac; word-break:break-all; }
+.aud-root.bad .hash{ color:#fca5a5; }
+.aud-root .state{ font-size:13px; font-weight:900; letter-spacing:1px; margin-top:4px; color:#86efac; }
+.aud-root.bad .state{ color:#fca5a5; }
+.aud-btns{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:6px 0 10px; }
+.aud-btns button{ font-size:11.5px; font-weight:800; letter-spacing:.5px; padding:7px 10px; border-radius:10px; border:1px solid #444; color:#fff; cursor:pointer; background:#1f2937; }
+.aud-btns .v{ background:linear-gradient(135deg,#047857,#065f46); border-color:#22c55e; }
+.aud-btns .x{ background:linear-gradient(135deg,#0d2a78,#1e3a8a); border-color:#3b82f6; }
+.aud-btns .i{ background:linear-gradient(135deg,#d97a06,#b45309); border-color:#f4b322; }
+.aud-btns .c{ background:#3f0d12; border-color:#74091c; color:#fecaca; }
+.aud-row{ padding:8px 10px; margin:5px 0; border:1px solid #333; border-radius:10px; background:rgba(255,255,255,0.03); cursor:pointer; }
+.aud-row:active{ background:rgba(255,255,255,0.08); }
+.aud-row .top{ display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#fff; font-weight:700; }
+.aud-row .meta{ font:11px/1.45 ui-monospace,Menlo,monospace; color:#9ca3af; word-break:break-all; }
+.aud-row .ok{ color:#86efac; } .aud-row .bad{ color:#fca5a5; }
+.aud-proof{ margin-top:6px; padding:8px; border-left:3px solid #f4b322; background:rgba(244,179,34,0.06); font:11px/1.5 ui-monospace,Menlo,monospace; color:#fde68a; word-break:break-all; }
+.aud-proof button{ margin-top:6px; font:800 11px system-ui; padding:6px 10px; border-radius:8px; border:1px solid #f4b322; background:#422006; color:#fde047; cursor:pointer; }
+.aud-note{ font-size:11.5px; color:#9ca3af; line-height:1.5; margin:8px 2px; }
+.aud-empty{ text-align:center; color:#9ca3af; font-size:12.5px; padding:14px; }
+/* Lumina OS */
+body.lumina-theme #auditOverlay .gov-card{ background:linear-gradient(145deg,#ffffff,#eef2f6); border-color:#0d2a78; box-shadow:0 0 30px rgba(13,42,120,0.25); }
+body.lumina-theme #auditOverlay .gov-title, body.lumina-theme #auditOverlay .gov-doc-title{ color:#0d2a78; text-shadow:none; }
+body.lumina-theme #auditOverlay .gov-doc-subtitle{ color:#334155; }
+body.lumina-theme #auditOverlay .gov-close{ color:#0d2a78; border-color:#0d2a78; }
+body.lumina-theme .aud-root{ background:#ecfdf5; border-color:#047857; }
+body.lumina-theme .aud-root .hash, body.lumina-theme .aud-root .state{ color:#065f46; }
+body.lumina-theme .aud-root.bad{ background:#fef2f2; border-color:#74091c; }
+body.lumina-theme .aud-root.bad .hash, body.lumina-theme .aud-root.bad .state{ color:#74091c; }
+body.lumina-theme .aud-row{ background:#fff; border-color:#cbd5e1; }
+body.lumina-theme .aud-row .top{ color:#0f172a; }
+body.lumina-theme .aud-row .meta, body.lumina-theme .aud-note, body.lumina-theme .aud-empty{ color:#475569; }
+body.lumina-theme .aud-row .ok{ color:#047857; } body.lumina-theme .aud-row .bad{ color:#74091c; }
+body.lumina-theme .aud-proof{ background:#fffbeb; color:#78350f; }
+body.lumina-theme .aud-proof button{ background:#fef3c7; color:#78350f; border-color:#d97a06; }
+body.lumina-theme .aud-btns .c{ background:#fee2e2; color:#74091c; }
+
 #connBtn:active{ transform:scale(0.99); }
 .conn-row{ display:grid; grid-template-columns:1fr auto; gap:4px 10px; padding:9px 10px; margin:6px 0; border:1px solid #333; border-radius:10px; background:rgba(255,255,255,0.03); }
 .conn-name{ font-weight:800; color:#fff; font-size:13px; }
@@ -3132,6 +3185,9 @@ body.lumina-theme .info-content::-webkit-scrollbar-thumb {
         <button id="connBtn" type="button" aria-label="Open connectors status">
           🔌 CONNECTORS
         </button>
+        <button id="auditBtn" type="button" aria-label="Open the audit chain">
+          🔗 AUDIT CHAIN <span class="audit-count" id="auditCount">0</span>
+        </button>
       </div>
     </section>
     
@@ -3385,6 +3441,28 @@ body.lumina-theme .info-content::-webkit-scrollbar-thumb {
     <div class="gov-doc-subtitle">Stage 1 of 3 · status and audit · nothing here sends data anywhere</div>
     <div id="connBody"></div>
     <div class="gov-foot">Law IX: trust but verify · Law X: no manipulation, no extraction</div>
+  </div>
+</div>
+<div id="auditOverlay" class="gov-overlay" aria-hidden="true">
+  <div class="gov-card">
+    <div class="gov-head">
+      <div class="gov-title">AUDIT CHAIN — LAW IX</div>
+      <button id="auditClose" class="gov-close">✕ CLOSE</button>
+    </div>
+    <div class="gov-doc-title">Trust, but verify</div>
+    <div class="gov-doc-subtitle">Every exchange is sealed with SHA-256, linked to the one before it, and rolled into one Merkle root.</div>
+    <div id="auditRootBox" class="aud-root"><div class="lbl">Merkle root</div><div class="hash" id="auditRoot">—</div><div class="state" id="auditState">EMPTY</div></div>
+    <div class="aud-btns">
+      <button class="v" id="auditVerifyBtn">✓ VERIFY CHAIN</button>
+      <button class="x" id="auditExportBtn">📤 EXPORT RECEIPT</button>
+      <button class="i" id="auditImportBtn">📥 CHECK A RECEIPT</button>
+      <button class="c" id="auditClearBtn">♻️ NEW CHAIN</button>
+      <input type="file" id="auditFile" accept="application/json,.json" hidden>
+    </div>
+    <div id="auditList"></div>
+    <div class="aud-note"><b>Tap a record</b> to see its proof. A <b>proof card</b> shares that one exchange plus a few hashes; anyone can check it against the root without seeing the other records.<br>
+    Honest limits: this is a Merkle proof, not a zero-knowledge proof — the shared record itself is visible. The chain lives on this device only; the root is what you publish or send to make it count.</div>
+    <div class="gov-foot">Save so it can be verified again tomorrow</div>
   </div>
 </div>
 <div id="govOverlay" class="gov-overlay" aria-hidden="true">
@@ -4590,7 +4668,7 @@ function m3_addToLog(id, message) {
 }
 
 // API CALL LOGIC
-async function callAPI(modelInfo, prompt) {
+async function callAPI(modelInfo, prompt, kind = "exchange") {
   const config = getStoredConfig(modelInfo.id);
   
   if(!config || !config.apiKey) {
@@ -4633,7 +4711,8 @@ async function callAPI(modelInfo, prompt) {
   }
   
   const headers = providerConfig.headers(config.apiKey);
-  const body = providerConfig.buildBody(model, prompt, buildGGISystem());
+  const system = buildGGISystem();
+  const body = providerConfig.buildBody(model, prompt, system);
   
   const response = await fetch(url, {
     method: 'POST',
@@ -4647,11 +4726,12 @@ async function callAPI(modelInfo, prompt) {
   }
   
   const data = await response.json();
-  
-  return {
-    text: providerConfig.extractResponse(data),
-    meta: providerConfig.extractMeta(data)
-  };
+  const text = providerConfig.extractResponse(data);
+  const meta = providerConfig.extractMeta(data);
+  // Law IX: seal the exchange into the audit chain
+  try { await ggiAudit.add({ kind, model: `${modelInfo.display} (${model})`, system, prompt, response: text }); }
+  catch(e) { console.warn("Audit chain: could not seal", e); }
+  return { text, meta };
 }
 
 // UI INITIALIZATION
@@ -4956,6 +5036,157 @@ function m3_score(id) {
 
 
 
+
+/* ═══════════════════════════════════════════════════════════
+   v36 AUDIT CHAIN — LAW IX: TRUST BUT VERIFY, SAVE TO VERIFY
+   Leaf  = SHA-256 of the record (incl. the previous leaf → a hash chain)
+   Root  = Merkle root of all leaves. Proof = sibling hashes up to the root.
+   ═══════════════════════════════════════════════════════════ */
+const ggiAudit = (() => {
+  const KEY = "ggi_audit_chain_v1";
+  let chain = [];
+  try { chain = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { chain = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(chain)); } catch(e) { addLog("⚠️ Audit chain: device storage full — export a receipt."); } };
+  const enc = new TextEncoder();
+  const hex = buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  const sha = async str => hex(await crypto.subtle.digest("SHA-256", enc.encode(str)));
+  const canon = r => JSON.stringify({ n:r.n, ts:r.ts, kind:r.kind, model:r.model, system_sha:r.system_sha, prompt:r.prompt, response:r.response, prev:r.prev });
+  const leafOf = r => sha("leaf:" + canon(r));
+  const pair = (a, b) => sha("node:" + a + b);
+
+  async function levels(leaves){
+    const L = [leaves.slice()];
+    while(L[L.length-1].length > 1){
+      const cur = L[L.length-1], next = [];
+      for(let i = 0; i < cur.length; i += 2) next.push(await pair(cur[i], cur[i+1] ?? cur[i]));
+      L.push(next);
+    }
+    return L;
+  }
+  async function root(leaves){ if(!leaves.length) return null; const L = await levels(leaves); return L[L.length-1][0]; }
+  async function proof(leaves, idx){
+    const L = await levels(leaves), path = [];
+    for(let d = 0; d < L.length - 1; d++){
+      const row = L[d], sib = idx ^ 1;
+      path.push({ side: idx % 2 ? "left" : "right", hash: row[sib] ?? row[idx] });
+      idx = Math.floor(idx / 2);
+    }
+    return path;
+  }
+  async function checkProof(leaf, path, expectedRoot){
+    let h = leaf;
+    for(const p of path) h = p.side === "left" ? await pair(p.hash, h) : await pair(h, p.hash);
+    return h === expectedRoot;
+  }
+  /* Recompute every leaf from its content and check the links. Returns {ok, badAt, root}. */
+  async function verify(list){
+    let prev = "GENESIS";
+    for(let i = 0; i < list.length; i++){
+      const r = list[i];
+      if(r.prev !== prev || r.n !== i + 1) return { ok:false, badAt:i };
+      if(await leafOf(r) !== r.leaf) return { ok:false, badAt:i };
+      prev = r.leaf;
+    }
+    return { ok:true, badAt:-1, root: await root(list.map(r => r.leaf)) };
+  }
+  async function add({ kind, model, system, prompt, response }){
+    const r = { n: chain.length + 1, ts: new Date().toISOString(), kind, model,
+      system_sha: await sha(system || ""), prompt, response,
+      prev: chain.length ? chain[chain.length-1].leaf : "GENESIS" };
+    r.leaf = await leafOf(r);
+    chain.push(r); save(); refreshCount();
+    return r;
+  }
+  function refreshCount(){ const el = document.getElementById("auditCount"); if(el) el.textContent = chain.length; }
+  return { get chain(){ return chain; }, set chain(v){ chain = v; save(); refreshCount(); },
+           add, verify, root, proof, checkProof, leafOf, refreshCount, sha };
+})();
+
+const short = h => h ? h.slice(0, 10) + "…" + h.slice(-6) : "—";
+async function renderAudit(){
+  const box = document.getElementById("auditRootBox"), list = document.getElementById("auditList");
+  const chain = ggiAudit.chain;
+  if(!chain.length){
+    box.className = "aud-root"; document.getElementById("auditRoot").textContent = "—";
+    document.getElementById("auditState").textContent = "EMPTY — send a prompt to start the chain";
+    list.innerHTML = '<div class="aud-empty">No records yet.</div>'; return;
+  }
+  const v = await ggiAudit.verify(chain);
+  box.className = "aud-root" + (v.ok ? "" : " bad");
+  document.getElementById("auditRoot").textContent = v.ok ? v.root : "—";
+  document.getElementById("auditState").textContent = v.ok ? `✓ VERIFIED · ${chain.length} record(s) intact` : `✗ BROKEN at record #${v.badAt + 1} — it was changed after sealing`;
+  list.innerHTML = chain.slice().reverse().map(r => {
+    const i = r.n - 1, okRow = v.ok || i < v.badAt;
+    return `<div class="aud-row" data-i="${i}">
+      <div class="top"><span>#${r.n} · ${connEsc(r.kind)} · ${connEsc(r.model)}</span><span class="${okRow ? "ok" : "bad"}">${okRow ? "✓" : "✗"}</span></div>
+      <div class="meta">${new Date(r.ts).toLocaleString()} · leaf ${short(r.leaf)}<br>${connEsc((r.prompt || "").slice(0, 80))}</div>
+      <div class="aud-proof-slot"></div></div>`;
+  }).join("");
+  return v;
+}
+async function auditShowProof(row){
+  const slot = row.querySelector(".aud-proof-slot");
+  if(slot.innerHTML){ slot.innerHTML = ""; return; }
+  const i = +row.dataset.i, chain = ggiAudit.chain, leaves = chain.map(r => r.leaf);
+  const root = await ggiAudit.root(leaves), path = await ggiAudit.proof(leaves, i);
+  const ok = await ggiAudit.checkProof(await ggiAudit.leafOf(chain[i]), path, root);
+  slot.innerHTML = `<div class="aud-proof">${ok ? "✓ PROOF CHECKS OUT" : "✗ PROOF FAILS"} · ${path.length} step(s) to the root<br>
+    ${path.map((p, k) => `${k+1}. ${p.side} ${short(p.hash)}`).join("<br>") || "single record = its own root"}<br>
+    <button type="button" data-proof="${i}">📤 SHARE PROOF CARD</button></div>`;
+  addLog(`🔗 Proof for record #${i+1}: ${ok ? "valid" : "INVALID"}.`);
+}
+function auditDownload(name, obj){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type:"application/json" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function auditExport(){
+  const chain = ggiAudit.chain; if(!chain.length) return addLog("🔗 Nothing to export yet.");
+  const v = await ggiAudit.verify(chain);
+  auditDownload(`ggi-audit-receipt-${chain.length}.json`, { type:"ggi-audit-receipt", version:1, hash:"SHA-256", root:v.root, count:chain.length, exported:new Date().toISOString(), records:chain });
+  addLog(`📤 Audit receipt exported · root ${short(v.root)}`);
+}
+async function auditExportProof(i){
+  const chain = ggiAudit.chain, leaves = chain.map(r => r.leaf);
+  const root = await ggiAudit.root(leaves), path = await ggiAudit.proof(leaves, i);
+  auditDownload(`ggi-proof-card-${i+1}.json`, { type:"ggi-proof-card", version:1, hash:"SHA-256", root, record:chain[i], path,
+    note:"Shares this one exchange only. Check: recompute the leaf, climb the path, compare with root." });
+  addLog(`📤 Proof card #${i+1} exported.`);
+}
+async function auditCheckFile(file){
+  let data; try { data = JSON.parse(await file.text()); } catch { return alert("That file isn't JSON."); }
+  let msg;
+  if(data.type === "ggi-audit-receipt"){
+    const v = await ggiAudit.verify(data.records || []);
+    msg = v.ok && v.root === data.root ? `✓ RECEIPT VALID — ${data.records.length} record(s), root matches.` : `✗ RECEIPT FAILS — ${v.ok ? "root doesn't match" : "record #" + (v.badAt+1) + " was altered"}.`;
+  } else if(data.type === "ggi-proof-card"){
+    const leaf = await ggiAudit.leafOf(data.record);
+    const ok = leaf === data.record.leaf && await ggiAudit.checkProof(leaf, data.path || [], data.root);
+    msg = ok ? `✓ PROOF CARD VALID — record #${data.record.n} belongs to root ${short(data.root)}.` : "✗ PROOF CARD FAILS — the record or the path was changed.";
+  } else msg = "Not a GGI receipt or proof card.";
+  addLog(`📥 ${msg}`); alert(msg);
+}
+const auditOverlay = document.getElementById("auditOverlay");
+function openAudit(){ auditOverlay.classList.add("active"); auditOverlay.setAttribute("aria-hidden","false"); renderAudit(); clickSound({freq:600,type:"sine",dur:0.08,gain:0.06,slide:1.1}); }
+function closeAudit(){ auditOverlay.classList.remove("active"); auditOverlay.setAttribute("aria-hidden","true"); }
+bindInstant(document.getElementById("auditBtn"), () => { pulse(document.getElementById("auditBtn")); openAudit(); });
+bindInstant(document.getElementById("auditClose"), closeAudit);
+document.getElementById("auditVerifyBtn").addEventListener("click", async () => { const v = await renderAudit(); if(v) addLog(v.ok ? `✓ Audit chain verified · root ${short(v.root)}` : `✗ Audit chain broken at #${v.badAt+1}`); });
+document.getElementById("auditExportBtn").addEventListener("click", auditExport);
+document.getElementById("auditImportBtn").addEventListener("click", () => document.getElementById("auditFile").click());
+document.getElementById("auditFile").addEventListener("change", e => { const f = e.target.files[0]; if(f) auditCheckFile(f); e.target.value = ""; });
+document.getElementById("auditClearBtn").addEventListener("click", async () => {
+  if(!ggiAudit.chain.length) return;
+  if(!confirm("Start a new chain? Export a receipt first if you want to keep this one — the current records will be removed from this device.")) return;
+  ggiAudit.chain = []; renderAudit(); addLog("♻️ New audit chain started.");
+});
+document.getElementById("auditList").addEventListener("click", e => {
+  const pb = e.target.closest("[data-proof]"); if(pb){ e.stopPropagation(); return auditExportProof(+pb.dataset.proof); }
+  const row = e.target.closest(".aud-row"); if(row) auditShowProof(row);
+});
+ggiAudit.refreshCount();
+
 /* END M3 LOGIC */
 
 /* === COGNITIVE GAUGE - TEN LAWS TRACKER === */
@@ -5052,7 +5283,7 @@ OUTPUT FORMAT:
   globalTextarea.value = "🧬 SYNTHESIZING CONSENSUS...\n\nArbiter: " + leadModel.display;
   
   try {
-    const result = await callAPI(leadModel, synthesisPrompt);
+    const result = await callAPI(leadModel, synthesisPrompt, "synthesis");
     
     if (result && result.text) {
       globalTextarea.value = `╔══════════════════════════════════════════════════════════╗
@@ -5321,7 +5552,7 @@ render(); renderLogs();
       
       <hr>
       
-      <p><strong>Version:</strong> GGI Control Panel — Vanguard API Connected (v35)<br>
+      <p><strong>Version:</strong> GGI Control Panel — Vanguard API Connected (v36)<br>
       <strong>Framework:</strong> Synthiosis Architecture<br>
       <strong>Built by:</strong> Media Content Delivery, LLC — Ovidiu Mircea Demetrian<br>
       <strong>Learn more:</strong> <a href="https://10lawsofai.com" target="_blank" style="color: #60a5fa;">https://10lawsofai.com</a></p>
