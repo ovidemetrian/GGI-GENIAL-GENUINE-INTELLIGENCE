@@ -2405,6 +2405,8 @@ body.lumina-theme #M3_ISOLATED .card.open .expand-arrow {
   transition: transform .15s ease, filter .15s ease;
 }
 #connBtn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+/* v36: the four prompt buttons wrap on narrow phones instead of being cut off at both edges */
+#M3_ISOLATED .global-controls{ flex-wrap:wrap; row-gap:8px; }
 /* === v36 AUDIT CHAIN (Law 9) === */
 #auditBtn{
   width:240px; max-width:240px; height:38px; padding:0 12px 2px; margin-top:0;
@@ -2416,6 +2418,12 @@ body.lumina-theme #M3_ISOLATED .card.open .expand-arrow {
   transition: transform .15s ease, filter .15s ease;
 }
 #auditBtn:active{ transform:scale(0.99); }
+#howtoBtn{ width:240px; max-width:240px; height:38px; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+  font-size:14px; font-weight:800; letter-spacing:0.45px; color:#fff; border-radius:12px; border:1px solid rgba(244,179,34,0.7);
+  background:linear-gradient(180deg,#d97a06,#f4b322); text-shadow:0 1px 0 rgba(0,0,0,0.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -6px 14px rgba(0,0,0,0.25), 0 0 14px rgba(244,179,34,0.45), 0 10px 18px rgba(0,0,0,0.4); }
+#howtoBtn:active{ transform:translateY(2px); }
+@media (max-width: 520px){ #howtoBtn{ width:100%; max-width:100%; } }
 #auditBtn .audit-count{ font-size:11px; color:#a7f3d0; letter-spacing:0; }
 @media (max-width: 520px){ #auditBtn{ width:100%; max-width:100%; } }
 #auditOverlay .gov-card{ max-height:92vh; overflow:auto; }
@@ -3188,6 +3196,7 @@ body.lumina-theme .info-content::-webkit-scrollbar-thumb {
         <button id="auditBtn" type="button" aria-label="Open the audit chain">
           🔗 AUDIT CHAIN <span class="audit-count" id="auditCount">0</span>
         </button>
+        <a id="howtoBtn" href="./howto/" aria-label="Animated walkthrough of the panel">🎬 HOW TO USE</a>
       </div>
     </section>
     

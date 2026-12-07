@@ -25,6 +25,7 @@ Bundled in one file:
 ✅ **Merkle root** — one fingerprint for the whole session; change any record and the chain shows exactly where it broke  
 ✅ **Export receipt / Check a receipt** — save the full chain and re-verify it tomorrow, on any device  
 ✅ **Proof cards** — share one exchange plus a few hashes; anyone can check it belongs to the root without seeing the other records  
+🎬 **How To** — animated walkthrough of every step in Stewardship OS and Lumina OS: [howto/](https://ovidemetrian.github.io/GGI-GENIAL-GENUINE-INTELLIGENCE/howto/)  
 ⚠️ Honest limits: a Merkle proof, not a zero-knowledge proof (the shared record is visible); the chain lives on the device until you export it  
 
 ### v35 — the panel now governs, not just displays
