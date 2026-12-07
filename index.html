@@ -2341,6 +2341,19 @@ body.lumina-theme #M3_ISOLATED .card.open .expand-arrow {
   font-size: 12px;
 }
 
+/* v36.2: OS switch as two keys — same colour as each other (dark in Stewardship, white in Lumina); the active one glows */
+.os-pair{ width:240px; max-width:240px; display:flex; gap:8px; }
+.os-key{ flex:1 1 0; height:38px; padding:0 4px; border-radius:12px; cursor:pointer;
+  font-size:12px; font-weight:800; letter-spacing:0.4px; white-space:nowrap;
+  background:linear-gradient(180deg,#1a2238,#0b1020); color:#e5e7eb; border:1px solid rgba(255,255,255,0.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 0 rgba(0,0,0,0.55); transition: transform .08s, box-shadow .2s, border-color .2s; }
+.os-key:active{ transform:translateY(3px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 1px 0 rgba(0,0,0,0.55); }
+.os-key.on{ color:#fde047; border-color:#fde047; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 0 rgba(0,0,0,0.55), 0 0 14px rgba(253,224,71,0.45); }
+body.lumina-theme .os-key{ background:linear-gradient(180deg,#ffffff,#eef2f6); color:#334155; border-color:rgba(100,116,139,0.45);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 0 rgba(100,116,139,0.35); }
+body.lumina-theme .os-key.on{ color:#0d2a78; border-color:#0d2a78; box-shadow: inset 0 1px 0 #fff, 0 4px 0 rgba(100,116,139,0.35), 0 0 14px rgba(13,42,120,0.35); }
+@media (max-width: 520px){ .os-pair{ width:100%; max-width:100%; } }
+
 #govBtn{
   width: 240px;         /* fixed footprint */
   max-width: 240px;
@@ -3136,7 +3149,7 @@ body.lumina-theme .info-content::-webkit-scrollbar-thumb {
       </div>
       
       <a href="https://mediacontentdelivery.com" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: block;">
-        <p class="company-line"><span style="font-size: 16px;">🌐</span> MEDIA CONTENT DELIVERY, LLC — OVIDIU MIRCEA DEMETRIAN © 2025–2026</p>
+        <p class="company-line"><span style="font-size: 16px;">🌐</span> MEDIA CONTENT DELIVERY, LLC — OVIDIU MIRCEA DEMETRIAN © 2025</p>
       </a>
       <div style="font-size: 42px; font-weight: 900; letter-spacing: 2px;">SYNTHIOSIS</div>
       <div style="font-size: 18px; font-weight: 600; letter-spacing: 1.2px; margin-top: 4px;">GGI CONTROL PANEL INTERFACE</div>
@@ -3188,7 +3201,11 @@ body.lumina-theme .info-content::-webkit-scrollbar-thumb {
       </div>
 
       <div class="os-controls">
-        <select id="clarityOS" aria-label="Operating System">
+        <div class="os-pair" role="group" aria-label="Operating System">
+          <button type="button" class="os-key" data-os="stewardship">STEWARDSHIP OS</button>
+          <button type="button" class="os-key" data-os="lumina">LUMINA OS</button>
+        </div>
+        <select id="clarityOS" aria-label="Operating System" hidden>
           <option value="stewardship" selected>STEWARDSHIP OS</option>
           <option value="lumina">LUMINA OS</option>
         </select>
@@ -3840,6 +3857,11 @@ refs.voiceInputBtn.addEventListener("click", ()=>{
 
 refs.reflectionSteps.addEventListener("input", e=>{ profile.reflection.steps=parseInt(e.target.value,10); addLog(`Updated reflection.steps → ${profile.reflection.steps}`); render(); });
 refs.reflectionLatency.addEventListener("change", e=>{ profile.reflection.latency=parseInt(e.target.value||"0",10); addLog(`Updated reflection.latency → ${profile.reflection.latency}`); render(); });
+document.querySelectorAll(".os-key").forEach(k => bindInstant(k, () => {
+  if(refs.clarityOS.value === k.dataset.os) return;
+  refs.clarityOS.value = k.dataset.os;
+  refs.clarityOS.dispatchEvent(new Event("change"));
+}));
 refs.clarityOS.addEventListener("change", e=>{ 
   profile.clarity.os=e.target.value; 
   applyTheme(profile.clarity.os);
@@ -4336,6 +4358,7 @@ function render(){
   refs.reflectionSteps.value=profile.reflection.steps;
   refs.reflectionLatency.value=profile.reflection.latency;
   refs.clarityOS.value=profile.clarity.os;
+  document.querySelectorAll(".os-key").forEach(k => k.classList.toggle("on", k.dataset.os === profile.clarity.os));
   
   refs.reflectionStepsLabel.textContent=profile.reflection.steps+" steps";
   refs.memoryEnabled.checked=profile.memory.enabled;
